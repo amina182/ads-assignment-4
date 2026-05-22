@@ -12,11 +12,28 @@ public class Experiment {
         g.dfs(0);
         long dfsEnd = System.nanoTime();
 
+        long dijkstraStart = System.nanoTime();
+        g.dijkstra(0);
+        long dijkstraEnd = System.nanoTime();
+
         long bfsTime = bfsEnd - bfsStart;
         long dfsTime = dfsEnd - dfsStart;
+        long dijkstraTime = dijkstraEnd - dijkstraStart;
 
-        System.out.println("BFS Execution Time: " + bfsTime + " ns");
-        System.out.println("DFS Execution Time: " + dfsTime + " ns");
+        System.out.println(
+                "\nBFS Execution Time: " +
+                        bfsTime + " ns"
+        );
+
+        System.out.println(
+                "DFS Execution Time: " +
+                        dfsTime + " ns"
+        );
+
+        System.out.println(
+                "Dijkstra Execution Time: " +
+                        dijkstraTime + " ns"
+        );
     }
 
     private Graph createGraph(int size) {
@@ -31,8 +48,11 @@ public class Experiment {
             int from = random.nextInt(size);
             int to = random.nextInt(size);
 
+            int weight = random.nextInt(10) + 1;
+
             if (from != to) {
-                graph.addEdge(from, to);
+
+                graph.addEdge(from, to, weight);
             }
         }
 
@@ -44,9 +64,18 @@ public class Experiment {
         int[] sizes = {10, 30, 100};
 
         for (int size : sizes) {
-            System.out.println("\n==============================");
-            System.out.println("Graph Size: " + size);
-            System.out.println("==============================");
+
+            System.out.println(
+                    "\n==========================="
+            );
+
+            System.out.println(
+                    "Graph Size: " + size
+            );
+
+            System.out.println(
+                    "==========================="
+            );
 
             Graph graph = createGraph(size);
 
@@ -59,6 +88,9 @@ public class Experiment {
     }
 
     public void printResults() {
-        System.out.println("\nExperiment completed successfully.");
+
+        System.out.println(
+                "\nExperiment completed successfully."
+        );
     }
 }

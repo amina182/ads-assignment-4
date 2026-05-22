@@ -1,240 +1,208 @@
-Assignment 4: Graph Traversal and Representation System 
-
-A. Project Overview 
-- 
- This project demonstrates the implementation of graph data structures and graph traversal algorithms in Java.
- 
-The system uses an adjacency list representation to store graph connections efficiently.
-
-The project includes:
-- Vertex class
-- Edge class
-- Graph class 
-- BFS traversal 
-- DFS traversal 
-- Experimental performance analysis 
-
-Description of graph structure 
+Bonus Task — Dijkstra’s Algorithm
 -
-A graph is a non-linear data structure consisting of vertices (nodes) and edges (connections between nodes). Graphs are used to represent relationships between objects.
 
-In this project, the graph is implemented using an adjacency list representation, where each vertex stores a list of its neighboring vertices.
+Overview of Dijkstra’s Algorithm
+-
 
-Graphs are commonly used in:
-- Social networks
+Dijkstra’s Algorithm is a shortest path algorithm used in weighted graphs. The algorithm finds the minimum distance from one starting vertex to all other vertices in the graph.
+
+
+Unlike BFS and DFS:
+
+- BFS and DFS only traverse or explore the graph
+- Dijkstra’s Algorithm calculates the shortest possible path between nodes
+
+This algorithm is commonly used in:
 - GPS navigation systems
-- Computer networks
-- Recommendation systems
+- Google Maps
+- Network routing
+- Transportation systems
 - Artificial intelligence
+- Robotics
 
-Explanation of vertices and edges
--
-Vertices are the nodes of the graph that represent objects or locations. Each vertex has a unique identifier.
-
-Edges are connections between vertices. They represent relationships or paths between nodes. 
-
-In this project, the graph uses undirected edges, meaning connections work in both directions.
-
-Overview of BFS and DFS
--
-- Breadth-First Search (BFS)
-
-BFS explores the graph level by level. It visits all neighboring vertices before moving deeper into the graph.
-BFS uses a Queue data structure.
-
-- Depth-First Search (DFS)
-
-DFS explores one branch deeply before backtracking.
-DFS uses recursion or a Stack data structure.
-
-B. Class Descriptions
+Weighted Graph Structure
 -
 
-Vertex Class
+To implement Dijkstra’s Algorithm, the graph was extended to support weighted edges.
+
+Previously, the graph only stored connections between vertices:
+
+0 → 1
+
+After modification, each edge also stores a weight:
+
+0 → 1 (4)
+
+The number in parentheses represents the distance or cost between vertices.
+
+Modifications Made for Bonus Task
+-
+Edge Class Modification
 -
 
-The Vertex class represents a graph node.
+The Edge class was updated to include:
 
-Responsibilities:
-- Store vertex ID
-- Provide getter methods
-- Represent vertex as text
+*private int weight;*
 
-Main Components:
-
-- id
-- Constructor
-- getId()
-- toString()
-
-Edge Class
--
-
-The Edge class represents a connection between two vertices.
-
-Responsibilities:
+Responsibilities of the updated Edge class:
 - Store source vertex
 - Store destination vertex
-- Provide getter methods
+- Store edge weight
 
-Main Components:
+Additional methods:
+- getWeight()
+- updated toString()
+
+Graph Structure Modification
+-
+Previously, the adjacency list stored only neighboring vertices:
+
+*Map<Integer, List<Integer>>*
+
+For Dijkstra’s Algorithm, the adjacency list was updated to store weighted edges:
+
+*Map<Integer, List<Edge>>*
+
+This allows the graph to store:
+- neighbor vertex
+- edge weight
+
+addEdge() Method Update
+-
+The addEdge() method was modified to include weights:
+
+*addEdge(int from, int to, int weight)*
+
+Now each edge stores:
 - source
 - destination
-- Constructor
-- Getters
-- toString()
+- weight
 
-Graph Class
+How Dijkstra’s Algorithm Works
+-
+The algorithm works by repeatedly selecting the closest unvisited vertex and updating the shortest distances to its neighboring vertices.
+
+Step-by-Step Explanation:
 -
 
-The Graph class stores the graph structure and traversal algorithms.
+*Step 1 — Initialize Distances*
 
-Responsibilities:
-- Add vertices
-- Add edges
-- Store adjacency list
-- Perform BFS traversal
-- Perform DFS traversal
+An array called distance[] is created.
 
-Main Methods:
-- addVertex()
-- addEdge()
-- printGraph()
-- bfs()
-- dfs()
-
-Explanation of Adjacency List Representation
-- 
-
-An adjacency list stores a list of neighbors for every vertex.
+Initially:
+- all distances are set to infinity
+- the starting vertex distance is set to 0
 
 Example:
 
-0 → 1 2
+Vertex 0 = 0
 
-1 → 0 3
+Vertex 1 = ∞
 
-2 → 0
+Vertex 2 = ∞
 
-3 → 1
+Vertex 3 = ∞
 
-Advantages:
-- Memory efficient
-- Fast traversal
-- Easy edge insertion
-- Suitable for sparse graphs
+*Step 2 — Mark Vertices as Unvisited*
 
-C. Algorithm Descriptions
-- 
+A boolean array called visited[] stores whether a vertex has already been processed.
 
-Breadth-First Search (BFS), step-by-step explanation:
+Initially:
+- all vertices are unvisited
+
+*Step 3 — Find Closest Unvisited Vertex*
+
+The algorithm searches for:
+- the smallest distance
+- among unvisited vertices
+
+That vertex becomes the current vertex.
+
+*Step 4 — Update Neighbor Distances*
+
+For every neighboring vertex, the algorithm checks:
+
+distance[cuurent] + weight < distance[neighbor]
+
+If the new path is shorter:
+- the distance is updated
+
+*Step 5 — Repeat*
+
+The algorithm repeats until:
+- all vertices become visited
+
+Dijkstra Algorithm Implementation Details
 -
-- Start from the selected vertex
-- Mark it as visited
-- Add it to the queue
-- Remove vertex from queue
-- Visit all unvisited neighbors
-- Add neighbors to queue
-- Repeat until queue becomes empty
+The implementation uses:
+- arrays
+- loops
+- adjacency list with weights
 
-BFS Use Cases:
+Distance Array
 -
-- Shortest path search
-- GPS navigation
-- Social network analysis
-- Web crawling
+*int[] distance*
 
-BFS Time Complexity: O(V+E)
+Stores shortest known distance to every vertex.
+
+Visited Array
 -
+*boolean[] visited*
 
+Prevents processing the same vertex multiple times.
+
+Complexity Analysis
+-
+Without using a priority queue:
+
+O(V²)
+-
 
 Where:
 - V = number of vertices
-- E = number of edges
 
-Depth-First Search (DFS), step-by-step explanation:
--
-- Start from selected vertex
-- Mark vertex as visited
-- Visit one neighbor deeply
-- Continue recursively
-- Backtrack when no unvisited neighbors remain
+Reason:
+- the algorithm repeatedly searches for the minimum distance vertex using loops
 
-DFS Use Cases:
+Advantages of Dijkstra’s Algorithm
 -
 
-- Maze solving
-- Cycle detection
-- Topological sorting
-- Path finding
+- Finds shortest paths efficiently
+- Works well for weighted graphs
+- Useful in real-world navigation systems
+- Guarantees optimal shortest path
 
-DFS Time Complexity : O(V+E)
+Limitations of Dijkstra’s Algorithm
 -
 
+- Does not work correctly with negative edge weights
+- Slower for very large graphs without priority queue
+- Requires weighted graphs
 
-D. Experimental Results
--
-Execution Time Comparison Table
--
-| Graph Size           | BFS Time (ns) | DFS Time (ns) |
-|----------------------|---------------|---------------|
-| 10     vertices      | 294000        | 84333         |
-| 30        vertices   | 354125        | 166083        |
-| 100         vertices | 601625        | 644417        | 
-
-Observations and Patterns
+Dijkstra Experimental Results
 -
 
-- Execution time increases when graph size increases.
-- DFS was slightly faster in most experiments.
-- Both algorithms followed the expected complexity:
-O(V+E)
+| Graph Size           | Dijkstra Time (ns) |
+|----------------------|--------------------|
+| 10     vertices      | 123833             |
+| 30        vertices   | 179000             |
+| 100         vertices | 746916             |
 
-- BFS explores level by level, while DFS explores deeply.
-- Traversal order depends on graph structure and edge connections.
-- BFS is preferred for shortest path problems.
-- DFS is preferred for recursive exploration and cycle detection.
 
-Analysis Questions:
+Observations
 -
-1. How does graph size affect BFS and DFS performance?
+- Execution time increased as graph size increased.
+- Dijkstra’s Algorithm was slower than BFS and DFS because it calculates shortest distances.
+- Weighted edges increased processing complexity.
+- The algorithm successfully found shortest paths between vertices.
 
-      - As the number of vertices and edges increases, both BFS and DFS take more time because they have more nodes to visit and process. The larger the graph, the slower both algorithms become.
-2. Which traversal is faster in your experiments?
-
-      - DFS was slightly faster in most of my results, but the difference between BFS and DFS was not very large and sometimes changes depending on the graph.
-3. Do results match the expected complexity O(V + E)?
-
-      - Yes, the results match O(V + E) because when the graph size increases, the execution time of both BFS and DFS also increases in a similar pattern.
-4. How does graph structure affect traversal order?
-
-      - Graph structure affects the order of visiting nodes. BFS visits nodes level by level, while DFS goes deep into one path first. The adjacency list order also changes the traversal sequence.
-5. When is BFS preferred over DFS?
-
-      - BFS is preferred when we need the shortest path in an unweighted graph or when we want to explore nodes level by level, like in social networks or navigation systems.
-6. What are the limitations of DFS?
-
-      - DFS can go very deep into one path, which may not be efficient. It can also use more memory due to recursion and is not suitable for finding the shortest path in unweighted graphs.
-
-
-
-
-
-
-
-
-E. Screenshots
+Screenshots
 -
-![screen1](docs/screenshots/screen1.png)
-![screen2](docs/screenshots/screen2.png)
-![screen3](docs/screenshots/screen3.png)
+![screen4](docs/screenshots/screen4.png)
+![screen5](docs/screenshots/screen5.png)
+![screen6](docs/screenshots/screen6.png)
+![screen7](docs/screenshots/screen7.png)
 
-F. Reflection Section
+Conclusion About Bonus Task
 -
-This assignment helped me understand how graph traversal algorithms work and how graphs can be represented using adjacency lists. I learned that graphs are very useful for representing relationships between objects and solving real-world problems such as navigation systems and social networks.
-
-I also learned the differences between BFS and DFS:
-- BFS explores graphs level by level and is useful for shortest path problems, 
-- while DFS explores deeply and is useful for recursive searching and cycle detection. 
-
-One of the main challenges during implementation was correctly handling visited vertices to avoid infinite loops. 
+The bonus task improved my understanding of weighted graphs and shortest path algorithms. Implementing Dijkstra’s Algorithm helped me understand how shortest distances are calculated dynamically and updated during traversal.  
